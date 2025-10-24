@@ -1,10 +1,14 @@
 import app from "./app";
-import { Server } from "http";
+import dotenv from "dotenv";
+dotenv.config();
 
-const PORT: string | number = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
+const NODE_ENV = process.env.NODE_ENV || "development";
+const LOG_LEVEL = process.env.LOG_LEVEL || "dev";
 
-const server: Server = app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
+  console.log(`Environment: ${NODE_ENV}`);
+  console.log(`Log level: ${LOG_LEVEL}`);
 });
 
-export default server;
